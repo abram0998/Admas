@@ -1,26 +1,22 @@
-# Admas Grand Hotel: private design preview
+# Admas Grand Hotel: private design preview (Vercel)
 
-## Run on your computer (Node 20 or newer)
-    npm install
-    PREVIEW_PASSWORD="choose-a-long-password" npm start
-Open http://localhost:3000 and sign in as `preview`.
-Windows PowerShell: `$env:PREVIEW_PASSWORD="choose-a-long-password"; npm start`
+## Deploy
+1. Put everything in this folder in a **private** GitHub repository.
+2. In Vercel choose Add New, then Project, and import the repository. Leave the framework as "Other".
+3. Before deploying, open Environment Variables and add:
+   - `PREVIEW_PASSWORD`: a long password of your own (at least 8 characters)
+   - `PREVIEW_USER`: optional, defaults to `preview`
+4. Deploy. Open the link and sign in with the username and password.
 
-## Host on Render
-1. Create a **private** GitHub repository and upload everything in this folder.
-2. In Render choose New, then Blueprint, and pick the repository.
-3. Enter a long password for PREVIEW_PASSWORD when asked, then deploy.
-4. Share the link and password only with people who should see the design.
+Or from this folder with the Vercel CLI:  `npx vercel`  then  `npx vercel --prod`.
 
-## What protects the design
-- Password on every page, script and photo, with limits on wrong guesses.
-- Server code and source files are never served.
-- Front-end code is minified and scrambled, with no source maps.
-- Other sites cannot embed the page or load its photos. Search engines are asked not to index it.
-
-Anyone who has the password can still screenshot the page or copy files their browser downloaded.
-No website can prevent that.
+## Protection
+- The password is checked before any page, script or photo is sent.
+- Only the built files in `public/` are published. Scripts are minified and scrambled.
+- Other sites cannot embed the page or load its photos, and search engines are told not to index it.
+- Unlike the Node version, this has no limit on wrong guesses. Use a long password.
+- Anyone with the password can still screenshot the page. No website can stop that.
 
 ## Before making it public
-The page says "Unofficial design concept". Get the hotel's written approval to use its name, logo
-and photos before removing that label or the password.
+Get the hotel's written approval to use its name, logo and photos, then remove the password
+and the "Unofficial design concept" label.
